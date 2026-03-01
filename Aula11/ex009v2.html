@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migração</title>
+</head>
+<body>
+    
+    <h1>Verificando nacionalidade para entrada no Brasil</h1>
+
+    Sua nacionalidade: <input type="text" name="txtnac" id="txtnac">
+    <input type="button" value="Verificar" onclick="verificar()">
+
+    <div id="verificação">
+
+
+
+    </div>
+
+    <script>
+
+        function verificar() {
+            
+            var nacionalidade = window.document.querySelector('input#txtnac').value.toUpperCase()
+            var verificação = window.document.querySelector('div#verificação')
+
+            verificação.innerHTML = `<p>Você é nascido no país ${nacionalidade}</p>`
+
+            if(nacionalidade == 'BRASIL'){
+                verificação.innerHTML += `<p>Você <strong>é brasileiro</strong>. Bem-vindo ao seu país!</p>`
+            }else{
+                verificação.innerHTML += `<p>Você <strong>não é brasileiro</strong>. Deve passar pela imigração.</p>`
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
